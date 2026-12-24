@@ -288,10 +288,15 @@ p { margin: 0 0 1rem; }
 .about__frame::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgba(183, 110, 104, .25); border-radius: inherit; }
 .about__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .about__photo::before {
-  content: ""; position: absolute; inset: 16px -16px -16px 16px; z-index: -1;
+  content: ""; position: absolute; inset: 16px -16px auto 16px; aspect-ratio: 3 / 4; z-index: -1;
   border-radius: 200px 200px 28px 28px; border: 1.5px solid var(--rosegold);
 }
-.about__sign { position: absolute; left: 50%; bottom: -34px; transform: translateX(-50%) rotate(-4deg); font-size: clamp(2.6rem, 5vw, 3.4rem); white-space: nowrap; }
+.about__sign {
+  display: table; margin: 2.2rem auto 0;
+  padding: .3em .55em .35em; /* espaço para os floreios da letra não serem cortados */
+  font-size: clamp(2.5rem, 4.6vw, 3.2rem); line-height: 1.1; white-space: nowrap;
+  transform: rotate(-3deg);
+}
 
 /* ---------- Serviços ---------- */
 .services { background: linear-gradient(180deg, var(--blush-2), var(--blush)); overflow: hidden; }
